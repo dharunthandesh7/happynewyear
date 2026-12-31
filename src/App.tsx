@@ -116,7 +116,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="relative w-full h-full overflow-hidden bg-[#080D24]">
+      <div className="fixed inset-0 w-full max-w-[100vw] h-[100dvh] overflow-hidden overflow-x-clip bg-[#080D24]">
         <GardenExperience />
         <LoadingScreen />
         <OpeningOverlay />

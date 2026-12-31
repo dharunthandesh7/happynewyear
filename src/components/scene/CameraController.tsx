@@ -116,11 +116,21 @@ export function CameraController() {
     const { phase, activeAction, activeMemoryId, countdownValue } = store;
     const o = orbitRef.current;
 
+    // Responsive portrait FOV + framing pull-back so banner, couple, cake & 2026/2027 fit cleanly on phones!
+    const aspect = state.size.width / Math.max(1, state.size.height);
+    const isPortrait = aspect < 0.92;
+    const pScale = isPortrait ? THREE.MathUtils.clamp((0.92 / aspect) * 0.78, 1.08, 1.52) : 1.0;
+    const desiredFov = isPortrait ? THREE.MathUtils.clamp(46 + (1 - aspect) * 24, 52, 62) : 46;
+    if (camera instanceof THREE.PerspectiveCamera && Math.abs(camera.fov - desiredFov) > 0.25) {
+      camera.fov = THREE.MathUtils.lerp(camera.fov, desiredFov, 1 - Math.exp(-6 * dt));
+      camera.updateProjectionMatrix();
+    }
+
     let lerpSpeed = 4.6;
 
     if (phase === 'intro') {
       // Majestic slow breathing shot gazing through the glowing entrance arch toward 2026
-      targetPos.current.set(Math.sin(t * 0.18) * 1.4, 3.05 + Math.sin(t * 0.25) * 0.18, 26.8);
+      targetPos.current.set(Math.sin(t * 0.18) * (isPortrait ? 0.6 : 1.4), 3.05 + Math.sin(t * 0.25) * 0.18, 26.8 + (pScale - 1) * 2.2);
       targetLook.current.set(0, 2.25, 0);
       lerpSpeed = 2.8;
       o.enteringTime = 0;
@@ -132,7 +142,7 @@ export function CameraController() {
 
       targetPos.current.lerpVectors(
         new THREE.Vector3(0, 2.8, 25.8),
-        new THREE.Vector3(0, 2.55, 20.6),
+        new THREE.Vector3(0, 2.55, 20.6 + (pScale - 1) * 2.0),
         ease,
       );
       targetPos.current.y += Math.sin(p * Math.PI) * 0.18;
@@ -155,42 +165,42 @@ export function CameraController() {
       const cz = inputState.couplePos.z;
 
       if (beat === 'walkToBanner') {
-        targetPos.current.set(cx - 0.55, cy + 2.35, cz + 4.9);
-        targetLook.current.set(cx + 0.55, cy + 1.45, cz - 3.6);
+        targetPos.current.set(cx - 0.45, cy + 2.35 + (pScale - 1) * 0.4, cz + 4.9 * pScale);
+        targetLook.current.set(cx + 0.45, cy + 1.45, cz - 3.6);
         lerpSpeed = 3.6;
       } else if (beat === 'admireBanner') {
-        // Warm 3/4 view framing BOTH the admiring couple AND the glowing floral banner with clean bottom margin!
-        targetPos.current.set(-2.35, 1.88, 15.85);
-        targetLook.current.set(BANNER_POS[0] * 0.58, 1.24, BANNER_POS[2] + 0.1);
+        // Warm 3/4 view framing BOTH the admiring couple AND the glowing floral banner cleanly on desktop & mobile!
+        targetPos.current.set(isPortrait ? -1.45 : -2.35, 1.88 + (pScale - 1) * 0.5, 15.85 + (pScale - 1) * 3.2);
+        targetLook.current.set(BANNER_POS[0] * (isPortrait ? 0.42 : 0.58), 1.32, BANNER_POS[2] + 0.1);
         lerpSpeed = 2.8;
       } else if (beat === 'walkToTable') {
-        targetPos.current.set(cx - 0.35, cy + 2.38, cz + 5.1);
+        targetPos.current.set(cx - 0.25, cy + 2.38 + (pScale - 1) * 0.45, cz + 5.1 * pScale);
         targetLook.current.set(0, 1.95, 2.5);
         lerpSpeed = 3.4;
       } else if (beat === 'propose' || beat === 'accept') {
         // Iconic romantic side-front framing: kneeling Boy + ring box + joyful Girl + 2026 Cake Table + floral 2026!
-        targetPos.current.set(0.35, 1.65, TABLE_COUPLE_POS[2] + 4.05);
-        targetLook.current.set(0, 1.5, CAKE_TABLE_POS[2] - 1.2);
+        targetPos.current.set(isPortrait ? 0.15 : 0.35, 1.65 + (pScale - 1) * 0.3, TABLE_COUPLE_POS[2] + 4.05 * pScale);
+        targetLook.current.set(0, isPortrait ? 1.75 : 1.5, CAKE_TABLE_POS[2] - 1.2);
         lerpSpeed = 3.0;
       } else if (beat === 'rejected' || beat === 'siteError') {
         // Dramatic sad close-up gazing tenderly down at Dharun fallen clutching his chest in tears
-        targetPos.current.set(1.15, 1.25, TABLE_COUPLE_POS[2] + 2.55);
-        targetLook.current.set(0.55, 0.42, TABLE_COUPLE_POS[2] + 0.08);
+        targetPos.current.set(1.05, 1.25 + (pScale - 1) * 0.35, TABLE_COUPLE_POS[2] + 2.55 * pScale);
+        targetLook.current.set(0.45, 0.42, TABLE_COUPLE_POS[2] + 0.08);
         lerpSpeed = 2.6;
       } else if (beat === 'hug' || beat === 'kiss') {
-        targetPos.current.set(0.15, 1.52, TABLE_COUPLE_POS[2] + 3.35);
+        targetPos.current.set(0.12, 1.52 + (pScale - 1) * 0.25, TABLE_COUPLE_POS[2] + 3.35 * pScale);
         targetLook.current.set(0, 1.25, TABLE_COUPLE_POS[2] - 0.4);
         lerpSpeed = 3.2;
       } else if (beat === 'cutCake') {
         // Center hero shot right behind the couple framing the knife slicing the cake AND 2026 -> 2027 directly above!
-        targetPos.current.set(0, 1.95, 7.65);
+        targetPos.current.set(0, 1.95 + (pScale - 1) * 0.45, 7.65 + (pScale - 1) * 3.4);
         targetLook.current.set(0, 1.85, -1.8);
         lerpSpeed = 3.6;
       } else {
         // celebrate: Sweep gently higher & further back so couple, 2027 cake, giant 2027 & fireworks sit cleanly ABOVE the WhatsApp card!
-        const ang = Math.sin(t * 0.24) * 0.32;
-        targetPos.current.set(Math.sin(ang) * 4.8, 3.05, 11.4 + Math.cos(ang) * 0.8);
-        targetLook.current.set(0, 0.95, -0.8);
+        const ang = Math.sin(t * 0.24) * (isPortrait ? 0.16 : 0.32);
+        targetPos.current.set(Math.sin(ang) * 4.8, 3.05 + (pScale - 1) * 0.5, 11.4 + (pScale - 1) * 3.6 + Math.cos(ang) * 0.8);
+        targetLook.current.set(0, isPortrait ? 0.72 : 0.95, -0.8);
         lerpSpeed = 2.0;
       }
     } else if (phase === 'memory' && activeMemoryId) {
@@ -253,7 +263,7 @@ export function CameraController() {
       if (activeAction === 'dance') {
         camYaw = t * 0.45;
       }
-      const dist = activeAction === 'hug' || activeAction === 'kiss' || activeAction === 'propose' ? 4.3 : o.distance;
+      const dist = (activeAction === 'hug' || activeAction === 'kiss' || activeAction === 'propose' ? 4.3 : o.distance) * pScale;
       const horiz = Math.cos(o.pitch) * dist;
       const vert = Math.sin(o.pitch) * dist + 0.85;
 

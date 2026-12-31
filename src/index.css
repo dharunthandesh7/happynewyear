@@ -1,19 +1,30 @@
 @import "tailwindcss";
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html,
   body,
   #root {
     width: 100%;
+    max-width: 100vw;
     height: 100%;
+    height: 100dvh;
     margin: 0;
     padding: 0;
     overflow: hidden;
+    overflow-x: clip;
+    overscroll-behavior: none;
     background-color: #080d24;
     color: #fff8ef;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    touch-action: none;
+    touch-action: manipulation;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
   }
 }
 

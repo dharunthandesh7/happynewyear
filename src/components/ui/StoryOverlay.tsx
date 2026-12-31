@@ -56,8 +56,8 @@ export function StoryOverlay() {
   // Dead-end playful/dramatic Website Error screen when Harini says "No"!
   if (storyBeat === 'siteError') {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090B12] text-[#E6E8EE] px-6 text-center select-text">
-        <div className="max-w-md w-full">
+      <div className="fixed inset-0 z-50 w-full max-w-[100vw] overflow-hidden flex flex-col items-center justify-center bg-[#090B12] text-[#E6E8EE] px-5 text-center select-text">
+        <div className="max-w-md w-full min-w-0">
           <div className="w-12 h-12 mx-auto mb-5 rounded-full bg-red-500/12 border border-red-400/35 flex items-center justify-center text-red-400">
             <AlertTriangle className="w-6 h-6" />
           </div>
@@ -83,16 +83,16 @@ export function StoryOverlay() {
   // Interactive Proposal Speech Bubble right over Dharun kneeling before the cake table!
   if (storyBeat === 'propose') {
     return (
-      <div className="fixed inset-x-0 top-14 sm:top-20 z-30 flex flex-col items-center px-4 pointer-events-none">
-        <div className="pointer-events-auto relative max-w-md w-full rounded-3xl border border-[#FFD58A]/65 bg-[#FFF9F2]/96 backdrop-blur-md px-6 py-5 text-center shadow-[0_18px_55px_rgba(0,0,0,0.52),0_0_32px_rgba(255,213,138,0.28)]">
-          <p className="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C92848]/85 mb-1.5">
+      <div className="fixed inset-x-0 top-14 sm:top-20 z-30 flex flex-col items-center px-3 sm:px-4 pointer-events-none safe-top">
+        <div className="pointer-events-auto relative max-w-[min(28rem,calc(100vw-24px))] w-full rounded-3xl border border-[#FFD58A]/65 bg-[#FFF9F2]/96 backdrop-blur-md px-5 py-4 sm:px-6 sm:py-5 text-center shadow-[0_18px_55px_rgba(0,0,0,0.52),0_0_32px_rgba(255,213,138,0.28)]">
+          <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#C92848]/85 mb-1">
             {loveConfig.boyName} asks… 💍
           </p>
-          <p className="font-serif-display text-xl sm:text-2xl leading-snug text-[#1E192E] font-medium">
+          <p className="font-serif-display text-lg sm:text-2xl leading-snug text-[#1E192E] font-medium break-words">
             “{loveConfig.proposalBubbleText}”
           </p>
 
-          <div className="mt-4 flex items-center justify-center gap-3">
+          <div className="mt-3.5 sm:mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <button
               onClick={() => {
                 soundEngine.playChime(1.24);
@@ -144,16 +144,16 @@ export function StoryOverlay() {
   // Post-cut grand romantic question + answer text box + Send to WhatsApp!
   if (showForeverPrompt && storyBeat === 'celebrate') {
     return (
-      <div className="fixed inset-x-0 bottom-3 sm:bottom-5 z-30 flex flex-col items-center px-4 pointer-events-none">
-        <div className="pointer-events-auto max-w-md w-full rounded-2xl border border-[#FFD58A]/45 bg-[#080D24]/62 backdrop-blur-md px-5 py-3.5 sm:px-6 sm:py-4 text-center shadow-[0_14px_48px_rgba(0,0,0,0.58)]">
-          <p className="text-[10px] tracking-[0.28em] uppercase text-[#FFD58A]/85">
+      <div className="fixed inset-x-0 bottom-3 sm:bottom-5 z-30 flex flex-col items-center px-3 sm:px-4 pointer-events-none safe-bottom">
+        <div className="pointer-events-auto max-w-[min(28rem,calc(100vw-24px))] w-full rounded-2xl border border-[#FFD58A]/45 bg-[#080D24]/66 backdrop-blur-md px-4 py-3.5 sm:px-6 sm:py-4 text-center shadow-[0_14px_48px_rgba(0,0,0,0.58)]">
+          <p className="text-[10px] tracking-[0.26em] uppercase text-[#FFD58A]/85">
             Happy New Year {loveConfig.celebrationYear} ❤️
           </p>
-          <h2 className="font-serif-display text-2xl sm:text-[26px] text-[#FFF8EF] leading-tight mt-0.5 drop-shadow-[0_2px_18px_rgba(255,213,138,0.45)]">
+          <h2 className="font-serif-display text-xl sm:text-[26px] text-[#FFF8EF] leading-tight mt-0.5 drop-shadow-[0_2px_18px_rgba(255,213,138,0.45)] break-words">
             {loveConfig.foreverQuestion}
           </h2>
 
-          <div className="mt-2.5 flex items-center gap-2">
+          <div className="mt-2.5 flex items-center gap-2 w-full min-w-0">
             <input
               type="text"
               value={answer}
@@ -165,11 +165,11 @@ export function StoryOverlay() {
                 if (e.key === 'Enter') handleSendWhatsApp();
               }}
               placeholder={loveConfig.answerPlaceholder}
-              className="flex-1 min-w-0 rounded-full border border-[#FFD58A]/40 bg-[#111B42]/75 px-4 py-2 text-sm text-[#FFF8EF] placeholder-[#FFF8EF]/48 outline-none focus:border-[#FFD58A] focus:ring-2 focus:ring-[#FFD58A]/25 transition"
+              className="flex-1 min-w-0 rounded-full border border-[#FFD58A]/40 bg-[#111B42]/75 px-3.5 sm:px-4 py-2 text-[14px] text-[#FFF8EF] placeholder-[#FFF8EF]/48 outline-none focus:border-[#FFD58A] focus:ring-2 focus:ring-[#FFD58A]/25 transition"
             />
             <button
               onClick={handleSendWhatsApp}
-              className="btn-glow cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full bg-gradient-to-r from-[#25D366]/90 to-[#1DA851]/95 border border-[#8CF5B1]/60 text-white text-sm font-medium tracking-wide hover:brightness-110 active:scale-[0.98] transition"
+              className="btn-glow cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-[#25D366]/90 to-[#1DA851]/95 border border-[#8CF5B1]/60 text-white text-sm font-medium tracking-wide hover:brightness-110 active:scale-[0.98] transition"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{loveConfig.sendButtonText}</span>
@@ -219,22 +219,22 @@ export function StoryOverlay() {
   // Soft poetic caption whisper during the autonomous story beats
   const whisper = BEAT_WHISPERS[storyBeat];
   return (
-    <div className="fixed inset-x-0 bottom-3 sm:bottom-5 z-25 flex flex-col items-center px-6 text-center pointer-events-none">
+    <div className="fixed inset-x-0 bottom-3 sm:bottom-5 z-25 flex flex-col items-center px-4 text-center pointer-events-none safe-bottom">
       {cakeBurstDone && storyBeat === 'cutCake' ? (
-        <div className="transition-all duration-700">
-          <h2 className="font-serif-display text-3xl sm:text-5xl text-[#FFD58A] drop-shadow-[0_4px_28px_rgba(255,213,138,0.65)]">
+        <div className="transition-all duration-700 max-w-[92vw]">
+          <h2 className="font-serif-display text-2xl sm:text-5xl text-[#FFD58A] drop-shadow-[0_4px_28px_rgba(255,213,138,0.65)]">
             Happy New Year {loveConfig.celebrationYear}! ❤️
           </h2>
         </div>
       ) : (
         whisper && (
-          <div className="transition-opacity duration-700">
+          <div className="transition-opacity duration-700 max-w-[92vw]">
             {whisper.title && (
-              <p className="font-serif-display text-xl sm:text-2xl text-[#FFD58A] drop-shadow-[0_2px_14px_rgba(8,13,36,0.92)]">
+              <p className="font-serif-display text-lg sm:text-2xl text-[#FFD58A] drop-shadow-[0_2px_14px_rgba(8,13,36,0.92)]">
                 {whisper.title}
               </p>
             )}
-            <p className="font-serif-body italic text-lg sm:text-2xl text-[#FFF8EF]/92 mt-0.5 drop-shadow-[0_2px_14px_rgba(8,13,36,0.92)]">
+            <p className="font-serif-body italic text-base sm:text-2xl text-[#FFF8EF]/92 mt-0.5 drop-shadow-[0_2px_14px_rgba(8,13,36,0.92)]">
               {whisper.line}
             </p>
           </div>

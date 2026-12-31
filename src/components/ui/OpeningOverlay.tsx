@@ -87,25 +87,25 @@ export function OpeningOverlay() {
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      <div className="relative z-10 max-w-xl px-8 text-center">
-        <p className="text-[11px] tracking-[0.34em] uppercase text-[#FFD58A]/75 mb-6">
+      <div className="relative z-10 w-full max-w-xl px-5 sm:px-8 text-center">
+        <p className="text-[10px] sm:text-[11px] tracking-[0.26em] sm:tracking-[0.34em] uppercase text-[#FFD58A]/75 mb-5 sm:mb-6 break-words">
           {loveConfig.boyName} &amp; {loveConfig.girlName} · {loveConfig.startingYear} → {loveConfig.celebrationYear}
         </p>
 
-        <h1 className="font-serif-display text-3xl sm:text-5xl leading-[1.24] text-[#FFF8EF] font-normal tracking-wide drop-shadow-[0_4px_24px_rgba(255,213,138,0.25)]">
+        <h1 className="font-serif-display text-[28px] sm:text-5xl leading-[1.24] text-[#FFF8EF] font-normal tracking-wide drop-shadow-[0_4px_24px_rgba(255,213,138,0.25)]">
           {loveConfig.openingLines[0]}
           <br />
           <span className="italic text-[#FFE8BC]">{loveConfig.openingLines[1]}</span>
         </h1>
 
-        <p className="font-serif-body italic text-xl sm:text-2xl text-[#FFF8EF]/78 mt-6 mb-10">
+        <p className="font-serif-body italic text-lg sm:text-2xl text-[#FFF8EF]/78 mt-5 sm:mt-6 mb-8 sm:mb-10">
           {loveConfig.openingSubtext}
         </p>
 
         <button
           onClick={handleEnter}
           disabled={!sceneReady}
-          className="btn-glow cursor-pointer px-8 py-3.5 rounded-full border border-[#FFD58A]/60 bg-[#111B42]/65 backdrop-blur-sm text-[#FFF8EF] font-serif-body text-xl tracking-wide transition-all duration-300 hover:bg-[#FFD58A]/20 hover:border-[#FFD58A] hover:scale-[1.03] active:scale-[0.98] disabled:opacity-50"
+          className="btn-glow cursor-pointer max-w-full px-7 sm:px-8 py-3 sm:py-3.5 rounded-full border border-[#FFD58A]/60 bg-[#111B42]/65 backdrop-blur-sm text-[#FFF8EF] font-serif-body text-lg sm:text-xl tracking-wide transition-all duration-300 hover:bg-[#FFD58A]/20 hover:border-[#FFD58A] hover:scale-[1.03] active:scale-[0.98] disabled:opacity-50"
         >
           {loveConfig.enterButtonText}
         </button>

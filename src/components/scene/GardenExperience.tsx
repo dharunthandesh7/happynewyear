@@ -144,7 +144,7 @@ export function GardenExperience() {
   }, [highQuality]);
 
   return (
-    <div className="fixed inset-0 w-full h-full">
+    <div className="fixed inset-0 w-full max-w-[100vw] h-[100dvh] overflow-hidden touch-none">
       <Canvas
         shadows="percentage"
         dpr={dpr}

@@ -36,10 +36,10 @@ export function InteractionPrompt() {
   }
 
   return (
-    <div className="fixed bottom-12 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 animate-float-gentle">
+    <div className="fixed bottom-28 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 w-[90vw] flex justify-center pointer-events-none animate-float-gentle">
       <button
         onClick={onClick}
-        className="cursor-pointer px-5 py-2.5 rounded-full bg-[#080D24]/65 backdrop-blur-md border border-[#FFD58A]/55 text-[#FFF8EF] text-sm tracking-wide shadow-[0_0_24px_rgba(255,213,138,0.28)] hover:bg-[#111B42]/80 hover:border-[#FFD58A] transition-all whitespace-nowrap"
+        className="pointer-events-auto cursor-pointer max-w-full px-5 py-2.5 rounded-full bg-[#080D24]/65 backdrop-blur-md border border-[#FFD58A]/55 text-[#FFF8EF] text-xs sm:text-sm tracking-wide shadow-[0_0_24px_rgba(255,213,138,0.28)] hover:bg-[#111B42]/80 hover:border-[#FFD58A] transition-all text-center leading-snug"
       >
         {text}
       </button>

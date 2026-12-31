@@ -24,8 +24,8 @@ export function HudControls() {
   return (
     <>
       {/* Delicate minimal title watermark top-left */}
-      <div className="fixed top-4 left-4 sm:top-5 sm:left-6 z-20 pointer-events-none">
-        <p className="font-serif-display text-sm sm:text-base tracking-wide text-[#FFF8EF]/75 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+      <div className="fixed top-4 left-4 sm:top-5 sm:left-6 z-20 pointer-events-none max-w-[60vw]">
+        <p className="font-serif-display text-xs sm:text-base tracking-wide text-[#FFF8EF]/75 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] truncate">
           {loveConfig.websiteTitle}
         </p>
       </div>

@@ -32,8 +32,8 @@ export function LoveLetterModal() {
   const doneTyping = typedCount >= fullText.length;
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#040714]/70 backdrop-blur-md">
-      <div className="relative max-w-lg w-full max-h-[82vh] overflow-y-auto letter-scroll rounded-3xl border border-[#FFD58A]/35 bg-gradient-to-b from-[#131C3D]/95 to-[#0B1026]/95 px-7 sm:px-10 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+    <div className="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-[#040714]/70 backdrop-blur-md overflow-hidden">
+      <div className="relative max-w-[min(32rem,calc(100vw-24px))] w-full max-h-[82dvh] overflow-y-auto overflow-x-hidden letter-scroll rounded-3xl border border-[#FFD58A]/35 bg-gradient-to-b from-[#131C3D]/95 to-[#0B1026]/95 px-5 sm:px-10 py-6 sm:py-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
         <button
           onClick={() => setLetterOpen(false)}
           className="cursor-pointer absolute top-4 right-4 p-2 rounded-full text-[#FFF8EF]/65 hover:text-[#FFF8EF] hover:bg-white/10 transition"
