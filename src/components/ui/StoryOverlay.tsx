@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, RotateCcw, Mail, Compass, AlertTriangle } from 'lucide-react';
+import { Send, RotateCcw, Mail, Compass, AlertTriangle, HeartHandshake } from 'lucide-react';
 import { loveConfig } from '../../config/loveConfig';
 import { StoryBeat, useGameStore } from '../../store/useGameStore';
 import { soundEngine } from '../../audio/SoundEngine';
@@ -47,14 +47,19 @@ export function StoryOverlay() {
   const setLetterOpen = useGameStore((s) => s.setLetterOpen);
   const answerProposalYes = useGameStore((s) => s.answerProposalYes);
   const answerProposalNo = useGameStore((s) => s.answerProposalNo);
+  const fixTheHeart = useGameStore((s) => s.fixTheHeart);
+  const rejectionCount = useGameStore((s) => s.rejectionCount);
 
   const [answer, setAnswer] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
 
   if (phase !== 'story') return null;
 
-  // Dead-end playful/dramatic Website Error screen when Harini says "No"!
+  // Dead-end Website Error screen when Harini says "No":
+  // First time (rejectionCount === 1): offers "Fix the Heart" to try asking again!
+  // Second time (rejectionCount >= 2): final permanent error screen with no retry button.
   if (storyBeat === 'siteError') {
+    const canFix = rejectionCount < 2;
     return (
       <div className="fixed inset-0 z-50 w-full max-w-[100vw] overflow-hidden flex flex-col items-center justify-center bg-[#090B12] text-[#E6E8EE] px-5 text-center select-text">
         <div className="max-w-md w-full min-w-0">
@@ -68,13 +73,28 @@ export function StoryOverlay() {
             This website has some error.
           </h1>
           <p className="text-sm text-[#9DA3B5] leading-relaxed mb-6">
-            The garden stopped responding unexpectedly and could not continue loading.
+            {canFix
+              ? 'The garden stopped responding unexpectedly. Want to try fixing his heart?'
+              : 'The garden stopped responding unexpectedly and could not continue loading.'}
           </p>
           <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left font-mono text-[11px] text-[#8B92A6] space-y-1">
-            <div>&gt; status: CRITICAL_FAILURE</div>
+            <div>&gt; status: {canFix ? 'RECOVERABLE_HEARTBREAK' : 'CRITICAL_FAILURE'}</div>
             <div>&gt; reason: PROPOSAL_REJECTED_EXCEPTION</div>
-            <div>&gt; garden_engine: halted</div>
+            <div>&gt; garden_engine: {canFix ? 'paused' : 'halted'}</div>
           </div>
+
+          {canFix && (
+            <button
+              onClick={() => {
+                soundEngine.playChime(1.08);
+                fixTheHeart();
+              }}
+              className="btn-glow cursor-pointer mt-6 inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-gradient-to-r from-[#D9294F] to-[#F05A7E] border border-[#FFACC5]/60 text-white text-sm font-semibold tracking-wide hover:brightness-110 active:scale-[0.97] transition"
+            >
+              <HeartHandshake className="w-4 h-4" />
+              <span>Fix the Heart</span>
+            </button>
+          )}
         </div>
       </div>
     );
@@ -86,7 +106,7 @@ export function StoryOverlay() {
       <div className="fixed inset-x-0 top-14 sm:top-20 z-30 flex flex-col items-center px-3 sm:px-4 pointer-events-none safe-top">
         <div className="pointer-events-auto relative max-w-[min(28rem,calc(100vw-24px))] w-full rounded-3xl border border-[#FFD58A]/65 bg-[#FFF9F2]/96 backdrop-blur-md px-5 py-4 sm:px-6 sm:py-5 text-center shadow-[0_18px_55px_rgba(0,0,0,0.52),0_0_32px_rgba(255,213,138,0.28)]">
           <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#C92848]/85 mb-1">
-            {loveConfig.boyName} asks… 💍
+            {rejectionCount > 0 ? `${loveConfig.boyName} asks one more time… 💔→💗` : `${loveConfig.boyName} asks… 💍`}
           </p>
           <p className="font-serif-display text-lg sm:text-2xl leading-snug text-[#1E192E] font-medium break-words">
             “{loveConfig.proposalBubbleText}”

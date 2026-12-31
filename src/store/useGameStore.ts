@@ -47,6 +47,7 @@ interface GameState {
   phase: GamePhase;
   storyBeat: StoryBeat;
   storyBeatElapsed: number;
+  rejectionCount: number;
   cakeCutProgress: number; // 0 = intact, 0..1 = cutting downward, 1 = sliced & bursting!
   cakeBurstDone: boolean;
   showForeverPrompt: boolean;
@@ -70,6 +71,7 @@ interface GameState {
   setStoryBeat: (beat: StoryBeat) => void;
   answerProposalYes: () => void;
   answerProposalNo: () => void;
+  fixTheHeart: () => void;
   setCakeCutProgress: (p: number) => void;
   triggerCakeBurst: () => void;
   setShowForeverPrompt: (show: boolean) => void;
@@ -108,6 +110,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   phase: 'intro',
   storyBeat: 'idle',
   storyBeatElapsed: 0,
+  rejectionCount: 0,
   cakeCutProgress: 0,
   cakeBurstDone: false,
   showForeverPrompt: false,
@@ -129,7 +132,13 @@ export const useGameStore = create<GameState>((set, get) => ({
   setPhase: (phase) => set({ phase }),
   setStoryBeat: (storyBeat) => set({ storyBeat, storyBeatElapsed: 0 }),
   answerProposalYes: () => set({ storyBeat: 'accept', storyBeatElapsed: 0 }),
-  answerProposalNo: () => set({ storyBeat: 'rejected', storyBeatElapsed: 0 }),
+  answerProposalNo: () =>
+    set((s) => ({
+      storyBeat: 'rejected',
+      storyBeatElapsed: 0,
+      rejectionCount: s.rejectionCount + 1,
+    })),
+  fixTheHeart: () => set({ storyBeat: 'propose', storyBeatElapsed: 0 }),
   setCakeCutProgress: (cakeCutProgress) => set({ cakeCutProgress }),
   triggerCakeBurst: () => {
     if (get().cakeBurstDone) return;
@@ -224,6 +233,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       phase: 'story',
       storyBeat: 'propose',
       storyBeatElapsed: 0,
+      rejectionCount: 0,
       cakeCutProgress: 0,
       cakeBurstDone: false,
       showForeverPrompt: false,
@@ -237,6 +247,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       phase: 'story',
       storyBeat: 'walkToBanner',
       storyBeatElapsed: 0,
+      rejectionCount: 0,
       cakeCutProgress: 0,
       cakeBurstDone: false,
       showForeverPrompt: false,
